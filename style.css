@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f7f1e3;
+  --ink: #232a36;
+  --stamp: #a53325;
+  --line: #d9cbb1;
+  --pine: #235d54;
+  --wash: #edf0df;
+  --dawn: #f8dec3;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #262c35; --ink: #efe8d8; --stamp: #ee9282; --line: #505863;
+          --pine: #add6c8; --wash: #293c40; --dawn: #493634 }
+}
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  padding: 0 clamp(1rem, 5vw, 3rem) 3rem;
+  max-width: 46rem;
+  color: var(--ink);
+  background: radial-gradient(ellipse 64rem 29rem at 70% -10rem,var(--dawn),transparent),
+    linear-gradient(180deg,var(--wash),var(--paper) 26rem);
+  min-height:100vh;
+  font: 1.075rem/1.8 "LXGW WenKai TC", "Songti TC", "Microsoft JhengHei", serif;
+  overflow-wrap: anywhere;
+}
+article:lang(ja), article:lang(en) {
+  font-family: "Klee One", "Hiragino Mincho ProN", Georgia, serif;
+}
+/* Older browsers retain the entire document and working fragment links. */
+@supports selector(article:has(:target)) {
+  article:not(:first-child),
+  main:has(:target) article:first-child { display: none }
+  main:has(:target) article:is(:target, :has(:target)) { display: block }
+}
+header, footer, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem }
+header { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 1rem 0 }
+header strong { color: var(--stamp); font: bold 1.75rem Georgia, serif; letter-spacing: -.025em }
+nav, footer { font: 1rem/1.55 system-ui, sans-serif }
+a { color: var(--stamp); text-underline-offset: .2em; text-decoration-thickness: 1px }
+nav a, footer a { display: inline-flex; align-items: center; min-height: 44px }
+a[aria-current] { color: inherit; text-decoration: none; font-weight: 650 }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+h1, h2, summary { line-height: 1.45; text-wrap: pretty }
+h1 { margin: 2rem 0 .3rem; font-size: clamp(2rem, 7vw, 2.8rem); color: var(--pine) }
+h2 { margin: 2rem 0 .5rem; font-size: 1.3rem; color:var(--pine) }
+h1 + nav { margin-bottom:2rem }
+article > nav a { text-decoration-style:dotted; text-underline-offset:.35em }
+p { margin: .5rem 0 1em }
+details { border-top: 1px solid var(--line) }
+p + details { margin-top:2rem }
+details[open] { padding-bottom:.4rem }
+details[open] summary { color:var(--stamp); padding-bottom:.4rem }
+summary { cursor: pointer; padding: 1rem 2rem 1rem 0; font-weight: 600;
+          list-style:none; position:relative; color:var(--pine) }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; position:absolute; right:.5rem; top:1.4rem; width:.5rem; height:.5rem;
+                 border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg) }
+details[open] summary::after { transform:rotate(225deg); top:1.7rem }
+dt { margin-top: 1rem; font-weight: bold }
+dd { margin: .2rem 0 }
+footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .75rem }
+#tokusho { scroll-margin-top: 1rem }
